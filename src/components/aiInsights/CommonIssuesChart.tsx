@@ -16,6 +16,7 @@ type Props = {
 
 function CommonIssuesChart({ reviews }: Props) {
   const issueMap = new Map<string, number>();
+  const noData = reviews.length === 0;
 
   reviews.forEach((review) => {
     const summary = review.summary.toLowerCase();
@@ -66,59 +67,41 @@ function CommonIssuesChart({ reviews }: Props) {
         <h2 className="text-3xl font-bold text-white">Most Common Issues</h2>
 
         <p className="mt-2 text-[#696773]">
-          Frequent problems detected across repositories
+          {noData
+            ? "No review data available"
+            : "Frequent problems detected across repositories"}
         </p>
       </div>
 
       {/* Chart */}
-      <div className="h-[320px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart
-            data={data}
-            layout="vertical"
-            margin={{
-              top: 0,
-              right: 20,
-              left: 20,
-              bottom: 0,
-            }}
-          >
-            <CartesianGrid stroke="#1C1E22" horizontal={false} />
+      {noData ? (
+        <div className="h-[320px] flex items-center justify-center">
+          <div className="text-center">
+            <div className="text-lg text-[#696773]">No issues detected yet</div>
 
-            <XAxis
-              type="number"
-              stroke="#696773"
-              tickLine={false}
-              axisLine={false}
-              fontSize={12}
-            />
-
-            <YAxis
-              type="category"
-              dataKey="issue"
-              stroke="#696773"
-              tickLine={false}
-              axisLine={false}
-              width={150}
-              fontSize={12}
-            />
-
-            <Tooltip
-              cursor={{
-                fill: "#1C1E22",
+            <p className="text-[#4F5560] mt-2">
+              Charts will appear after reviews are generated.
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div className="h-[320px]">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart
+              data={data}
+              layout="vertical"
+              margin={{
+                top: 0,
+                right: 20,
+                left: 20,
+                bottom: 0,
               }}
-              contentStyle={{
-                background: "#141419",
-                border: "1px solid #1C1E22",
-                borderRadius: "16px",
-                color: "white",
-              }}
-            />
-
-            <Bar dataKey="count" fill="#819595" radius={[0, 12, 12, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
+            >
+              ...
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      )}
     </div>
   );
 }

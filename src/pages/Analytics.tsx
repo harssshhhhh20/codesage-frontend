@@ -1,13 +1,19 @@
 import AnalyticsStats from "../components/analytics/AnalyticsStats";
 import ReviewTrendChart from "../components/analytics/ReviewTrendChart";
 import IssueDistribution from "../components/analytics/IssueDistribution";
-import WeeklyActivity from "../components/analytics/WeeklyActivity";
+import RecentReviews from "../components/analytics/RecentReviews";
 import RepositoryPerformance from "../components/analytics/RepositoryPerformance";
-import AIAccuracy from "../components/analytics/AIAccuracyCard";
+import TopProblemFiles from "../components/analytics/TopProblemFiles";
 import { useReviews } from "../hooks/useReviews";
+import { useRepositories } from "../hooks/useRepositories";
 
 function Analytics() {
   const { data, loading, error } = useReviews();
+  const {
+    data: repositories,
+    loading: repositoriesLoading,
+    error: repositoriesError,
+  } = useRepositories();
   if (loading) {
     return <div className="p-8 text-[#B1B6A6]">Loading analytics...</div>;
   }
@@ -15,6 +21,7 @@ function Analytics() {
   if (error) {
     return <div className="p-8 text-red-400">{error}</div>;
   }
+
   return (
     <div className="min-h-screen bg-[#0A0A0B] p-8">
       {/* Header */}
@@ -33,29 +40,16 @@ function Analytics() {
 
       {/* Analytics Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8">
-        {/* Review Trend */}
         <div className="xl:col-span-8">
-          <ReviewTrendChart reviews={data} />
+          <RepositoryPerformance reviews={data} repositories={repositories} />
         </div>
 
-        {/* Issue Distribution */}
         <div className="xl:col-span-4">
-          <IssueDistribution reviews={data} />
+          <RecentReviews reviews={data} />
         </div>
 
-        {/* Repository Performance */}
-        <div className="xl:col-span-8">
-          <RepositoryPerformance reviews={data} />
-        </div>
-
-        {/* Weekly Activity */}
-        <div className="xl:col-span-4">
-          <WeeklyActivity reviews={data} />
-        </div>
-
-        {/* AI Accuracy */}
-        <div className="xl:col-span-8">
-          <AIAccuracy reviews={data} />
+        <div className="xl:col-span-12">
+          <TopProblemFiles />
         </div>
       </div>
     </div>

@@ -7,19 +7,24 @@ import SeverityCard from "./SeverityCard";
 import TopFilesCard from "./TopProblemFilesCard";
 
 type Props = {
+  repositoryId?: number;
   aiCallsSaved: number;
   cacheHitRate: number;
 };
 
-function DashboardGrid({ aiCallsSaved, cacheHitRate }: Props) {
+function DashboardGrid({
+  repositoryId,
+  aiCallsSaved,
+  cacheHitRate,
+}: Props) {
   return (
     <div className="grid grid-cols-12 gap-8">
       <Card className="col-span-7 h-[420px]">
-        <QualityTrendCard />
+        <QualityTrendCard repositoryId={repositoryId} />
       </Card>
 
       <Card className="col-span-5 h-[420px] rounded-3xl justify-between">
-        <RecentActivityCard />
+        <RecentActivityCard repositoryId={repositoryId} />
       </Card>
 
       <Card className="col-span-3 h-[300px] rounded-3xl">

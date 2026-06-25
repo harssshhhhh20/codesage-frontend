@@ -8,8 +8,20 @@ import {
 
 import { useQualityTrends } from "../../hooks/useQualityTrends";
 
-function QualityTrendCard() {
-  const { data, loading, error } = useQualityTrends(1);
+type Props = {
+  repositoryId?: number;
+};
+
+function QualityTrendCard({ repositoryId }: Props) {
+  if (!repositoryId) {
+    return (
+      <div className="h-full flex items-center justify-center text-[#B1B6A6]">
+        No repositories connected
+      </div>
+    );
+  }
+
+  const { data, loading, error } = useQualityTrends(repositoryId);
   const chartData = data.map((item) => ({
     review: item.reviewId.toString(),
     score: item.qualityScore,

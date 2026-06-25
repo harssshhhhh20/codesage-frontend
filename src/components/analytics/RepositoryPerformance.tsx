@@ -1,11 +1,17 @@
 import { FiAward, FiTrendingUp } from "react-icons/fi";
 import type { Review } from "../../types/Review";
+import type { Repository } from "../../types/Repository";
+import { id } from "date-fns/locale";
+import { useNavigate } from "react-router-dom";
 
 type Props = {
   reviews: Review[];
+  repositories: Repository[];
 };
 
-function RepositoryPerformance({ reviews }: Props) {
+function RepositoryPerformance({ reviews, repositories }: Props) {
+  const navigate = useNavigate();
+
   const repositoryMap = new Map<
     string,
     {
@@ -29,16 +35,21 @@ function RepositoryPerformance({ reviews }: Props) {
     repo.count++;
   });
 
-  const repositories = Array.from(repositoryMap.entries())
+  const repositoryStats = Array.from(repositoryMap.entries())
     .map(([name, value]) => ({
       name,
       score: Number((value.totalScore / value.count).toFixed(1)),
     }))
-    .sort((a, b) => b.score - a.score)
-    .map((repo, index) => ({
-      rank: index + 1,
-      ...repo,
-    }));
+    .sort((a, b) => b.score - a.score);
+  const repositoryCards = repositories.map((repository) => {
+    const stats = repositoryStats.find((repo) => repo.name === repository.name);
+
+    return {
+      id: repository.id,
+      name: repository.name,
+      score: stats?.score,
+    };
+  });
 
   return (
     <div className="bg-[#141419] border border-[#1C1E22] rounded-3xl p-8 h-full">
@@ -59,16 +70,19 @@ function RepositoryPerformance({ reviews }: Props) {
 
       {/* Repositories */}
       <div className="space-y-4">
-        {repositories.map((repo) => (
+        {repositoryCards.map((repo, index) => (
           <div
-            key={repo.rank}
+            key={repo.id}
+            onClick={() => navigate(`/analytics/repositories/${repo.id}`)}
             className="
               bg-[#111216]
               border border-[#1C1E22]
               rounded-2xl
               p-4
+              cursor-pointer
               transition-all duration-300
-              hover:border-[#2A2D33]
+              hover:border-[#819595]
+              hover:-translate-y-1
             "
           >
             <div className="flex items-center justify-between mb-3">
@@ -78,17 +92,17 @@ function RepositoryPerformance({ reviews }: Props) {
                   className={`
                     h-10 w-10 rounded-xl flex items-center justify-center font-bold text-sm
                     ${
-                      repo.rank === 1
+                      index + 1 === 1
                         ? "bg-yellow-500/10 text-yellow-400"
-                        : repo.rank === 2
+                        : index + 1 === 2
                           ? "bg-gray-500/10 text-gray-300"
-                          : repo.rank === 3
+                          : index + 1 === 3
                             ? "bg-orange-500/10 text-orange-400"
                             : "bg-[#1C1E22] text-[#B1B6A6]"
                     }
                   `}
                 >
-                  {repo.rank}
+                  {index + 1}
                 </div>
 
                 <div>
@@ -96,7 +110,9 @@ function RepositoryPerformance({ reviews }: Props) {
                     {repo.name}
                   </h3>
 
-                  <p className="text-sm text-[#696773]">Quality Score</p>
+                  <p className="text-sm text-[#696773]">
+                    {repo.score ? "Quality Score" : "No reviews yet"}
+                  </p>
                 </div>
               </div>
 
@@ -105,7 +121,7 @@ function RepositoryPerformance({ reviews }: Props) {
                 <FiTrendingUp className="text-[#819595]" />
 
                 <span className="text-xl font-bold text-white">
-                  {repo.score}
+                  {repo.score ?? "-"}
                 </span>
               </div>
             </div>
@@ -115,7 +131,7 @@ function RepositoryPerformance({ reviews }: Props) {
               <div
                 className="h-full rounded-full bg-[#819595]"
                 style={{
-                  width: `${repo.score * 10}%`,
+                  width: `${(repo.score ?? 0) * 10}%`,
                 }}
               />
             </div>

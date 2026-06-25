@@ -12,7 +12,7 @@ function Repositories() {
   const [refreshKey, setRefreshKey] = useState(0);
 
   return (
-    <div className="p-8 bg-black">
+    <div className="p-8 bg-black min-h-screen">
       <div className="flex justify-between items-center mb-8">
         <div>
           <h1 className="text-5xl font-bold text-white">Repositories</h1>
@@ -42,17 +42,15 @@ function Repositories() {
         setActiveFilter={setActiveFilter}
       />
       <RepositoryTable
-  searchTerm={searchTerm}
-  activeFilter={activeFilter}
-  refreshKey={refreshKey}
-/>
+        searchTerm={searchTerm}
+        activeFilter={activeFilter}
+        refreshKey={refreshKey}
+      />
       <AddRepositoryModal
-  isOpen={openModal}
-  onClose={() => setOpenModal(false)}
-  onRepositoryAdded={() =>
-    setRefreshKey((prev) => prev + 1)
-  }
-/>
+        isOpen={openModal}
+        onClose={() => setOpenModal(false)}
+        onRepositoryAdded={() => setRefreshKey((prev) => prev + 1)}
+      />
     </div>
   );
 }

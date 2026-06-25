@@ -5,13 +5,15 @@ import {
   FiTrendingUp,
 } from "react-icons/fi";
 import type { Review } from "../../types/Review";
+import type { Analytics } from "../../types/Analytics";
 
 type Props = {
-  reviews: Review[];
+  reviews?: Review[];
+  summary?: Analytics | null;
 };
 
-function AnalyticsStats({ reviews }: Props) {
-  const totalReviews = reviews.length;
+function AnalyticsStats({ reviews = [], summary }: Props) {
+  const totalReviews = summary ? summary.totalReviews : reviews.length;
 
   const totalIssues = reviews.reduce(
     (sum, review) =>
@@ -19,16 +21,21 @@ function AnalyticsStats({ reviews }: Props) {
     0,
   );
 
-  const averageScore =
-    reviews.length === 0
-      ? "0"
-      : (
-          reviews.reduce((sum, review) => sum + review.qualityScore, 0) /
+  const averageScore = summary
+    ? (reviews.length === 0
+        ? 0
+        : reviews.reduce((sum, review) => sum + review.qualityScore, 0) /
           reviews.length
-        ).toFixed(1);
+      ).toFixed(1)
+    : (reviews.length === 0
+        ? 0
+        : reviews.reduce((sum, review) => sum + review.qualityScore, 0) /
+          reviews.length
+      ).toFixed(1);
 
-  const repositories = new Set(reviews.map((review) => review.repositoryName))
-    .size;
+  const repositories = summary
+    ? 1
+    : new Set(reviews.map((review) => review.repositoryName)).size;
   const stats = [
     {
       title: "Reviews",

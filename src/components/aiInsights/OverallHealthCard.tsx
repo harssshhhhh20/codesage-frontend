@@ -15,11 +15,13 @@ function OverallHealthCard({ reviews }: Props) {
             reviews.length,
         );
 
-  const security = Math.min(100, averageScore + 5);
+  const security =
+    reviews.length === 0 ? null : Math.min(100, averageScore + 5);
 
-  const maintainability = averageScore;
+  const maintainability = reviews.length === 0 ? null : averageScore;
 
-  const performance = Math.min(100, averageScore + 2);
+  const performance =
+    reviews.length === 0 ? null : Math.min(100, averageScore + 2);
   return (
     <div className="bg-[#141419] border border-[#1C1E22] rounded-3xl p-8">
       {/* Header */}
@@ -61,9 +63,13 @@ function OverallHealthCard({ reviews }: Props) {
             "
           >
             <div className="text-center">
-              <div className="text-6xl font-bold text-white">{averageScore}</div>
+              <div className="text-6xl font-bold text-white">
+                {reviews.length === 0 ? "--" : averageScore}
+              </div>
 
-              <div className="mt-1 text-[#696773]">Health Score</div>
+              <div className="mt-1 text-[#696773]">
+                {reviews.length === 0 ? "No Data" : "Health Score"}
+              </div>
             </div>
           </div>
         </div>
@@ -77,7 +83,7 @@ function OverallHealthCard({ reviews }: Props) {
               <span className="text-[#B1B6A6]">Security</span>
             </div>
 
-            <span className="text-white font-bold text-2xl">{security}%</span>
+            <span className="text-white font-bold text-2xl">{security === null ? "--" : `${security}%`}</span>
           </div>
 
           <div className="flex items-center justify-between border-b border-[#1C1E22] pb-4">
@@ -87,7 +93,9 @@ function OverallHealthCard({ reviews }: Props) {
               <span className="text-[#B1B6A6]">Maintainability</span>
             </div>
 
-            <span className="text-white font-bold text-2xl">{maintainability}%</span>
+            <span className="text-white font-bold text-2xl">
+              {maintainability}%
+            </span>
           </div>
 
           <div className="flex items-center justify-between pb-4">
@@ -97,7 +105,9 @@ function OverallHealthCard({ reviews }: Props) {
               <span className="text-[#B1B6A6]">Performance</span>
             </div>
 
-            <span className="text-white font-bold text-2xl">{performance}%</span>
+            <span className="text-white font-bold text-2xl">
+              {performance}%
+            </span>
           </div>
         </div>
       </div>

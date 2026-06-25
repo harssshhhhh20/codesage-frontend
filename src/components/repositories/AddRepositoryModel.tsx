@@ -21,7 +21,7 @@ function AddRepositoryModal({
     try {
       const { owner, name } = extractRepoInfo(repoUrl);
 
-      await createRepository(1, {
+      await createRepository({
         name,
         owner,
         status: "Active",

@@ -1,33 +1,45 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  FiMoreHorizontal,
-  FiEye,
-  FiRefreshCw,
-  FiTrash2,
-} from "react-icons/fi";
+import { FiMoreHorizontal, FiEye, FiRefreshCw, FiTrash2 } from "react-icons/fi";
+import { deleteRepository } from "../../services/repositoryService";
 
-function RepositoryActions() {
+type Props = {
+  repoName: string;
+  owner: string;
+  repositoryId: number;
+};
+
+function RepositoryActions({ repoName, owner, repositoryId }: Props) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (
-        menuRef.current &&
-        !menuRef.current.contains(event.target as Node)
-      ) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setOpen(false);
       }
     }
 
     document.addEventListener("mousedown", handleClickOutside);
 
-    return () =>
-      document.removeEventListener(
-        "mousedown",
-        handleClickOutside
-      );
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+  const handleViewRepository = () => {
+    window.open(`https://github.com/${owner}/${repoName}`, "_blank");
+  };
+  const handleDeleteRepository = async () => {
+    const confirmed = window.confirm("Delete this repository?");
+
+    if (!confirmed) return;
+
+    try {
+      await deleteRepository(repositoryId);
+
+      window.location.reload();
+    } catch (error) {
+      console.error(error);
+      alert("Failed to delete repository");
+    }
+  };
 
   return (
     <div className="relative" ref={menuRef}>
@@ -60,6 +72,7 @@ function RepositoryActions() {
           "
         >
           <button
+            onClick={handleViewRepository}
             className="
               w-full px-5 py-4
               flex items-center gap-3
@@ -88,6 +101,7 @@ function RepositoryActions() {
           </button>
 
           <button
+            onClick={handleDeleteRepository}
             className="
               w-full px-5 py-4
               flex items-center gap-3

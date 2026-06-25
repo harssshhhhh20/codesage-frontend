@@ -1,8 +1,20 @@
 import { useQualityTrends } from "../../hooks/useQualityTrends";
 import { buildActivities } from "../../utils/Utils";
 
-function RecentActivityCard() {
-  const { data, loading, error } = useQualityTrends(1);
+type Props = {
+  repositoryId?: number;
+};
+
+function RecentActivityCard({ repositoryId }: Props) {
+  if (!repositoryId) {
+    return (
+      <div className="h-full flex items-center justify-center text-[#B1B6A6]">
+        No repositories connected
+      </div>
+    );
+  }
+
+  const { data, loading, error } = useQualityTrends(repositoryId);
 
   const activities = buildActivities(data);
   if (loading) {

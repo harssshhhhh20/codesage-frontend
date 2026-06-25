@@ -25,22 +25,24 @@ function SecurityInsights({ reviews }: Props) {
             reviews.length,
         );
 
+  const noData = reviews.length === 0;
+
   const risks = [
     {
       title: "Critical Issues",
-      value: criticalIssues.toString(),
+      value: noData ? "--" : criticalIssues.toString(),
       icon: <FiAlertTriangle />,
       color: "text-red-400",
     },
     {
       title: "Medium Issues",
-      value: mediumIssues.toString(),
+      value: noData ? "--" : mediumIssues.toString(),
       icon: <FiLock />,
       color: "text-orange-400",
     },
     {
       title: "Security Score",
-      value: `${Math.min(100, averageScore + 5)}%`,
+      value: noData ? "--" : `${Math.min(100, averageScore + 5)}%`,
       icon: <FiPackage />,
       color: "text-yellow-400",
     },
@@ -54,7 +56,9 @@ function SecurityInsights({ reviews }: Props) {
           <h2 className="text-3xl font-bold text-white">Security Insights</h2>
 
           <p className="mt-2 text-[#696773]">
-            Threat analysis across repositories
+            {noData
+              ? "No reviews available"
+              : "Threat analysis across repositories"}
           </p>
         </div>
 

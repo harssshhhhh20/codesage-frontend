@@ -1,6 +1,16 @@
 import { FiUser } from "react-icons/fi";
+import { useEffect, useState } from "react";
+import { getCurrentUser, type User } from "../../services/UserService";
 
 function ProfileSettings() {
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    getCurrentUser()
+      .then(setUser)
+      .catch(console.error);
+  }, []);
+
   return (
     <div className="bg-[#141419] border border-[#1C1E22] rounded-3xl p-8">
       {/* Header */}
@@ -32,12 +42,12 @@ function ProfileSettings() {
         {/* Name */}
         <div>
           <label className="text-[#B1B6A6] text-sm mb-2 block">
-            Full Name
+            Username
           </label>
 
           <input
             type="text"
-            value="Harsh"
+            value={user?.username ?? ""}
             readOnly
             className="
               w-full
@@ -59,7 +69,7 @@ function ProfileSettings() {
 
           <input
             type="email"
-            value="harsh@example.com"
+            value={user?.email ?? ""}
             readOnly
             className="
               w-full

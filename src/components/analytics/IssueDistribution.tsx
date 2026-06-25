@@ -3,17 +3,27 @@ import type { Review } from "../../types/Review";
 
 type Props = {
   reviews: Review[];
+  repositoryId?: number;
 };
 
-function IssueDistribution({ reviews }: Props) {
-  const highCount = reviews.reduce((sum, review) => sum + review.highCount, 0);
+function IssueDistribution({ reviews, repositoryId }: Props) {
+  const filteredReviews = repositoryId
+    ? reviews.filter((review) => review.repositoryId === repositoryId)
+    : reviews;
+  const highCount = filteredReviews.reduce(
+    (sum, review) => sum + review.highCount,
+    0,
+  );
 
-  const mediumCount = reviews.reduce(
+  const mediumCount = filteredReviews.reduce(
     (sum, review) => sum + review.mediumCount,
     0,
   );
 
-  const lowCount = reviews.reduce((sum, review) => sum + review.lowCount, 0);
+  const lowCount = filteredReviews.reduce(
+    (sum, review) => sum + review.lowCount,
+    0,
+  );
 
   const data = [
     {

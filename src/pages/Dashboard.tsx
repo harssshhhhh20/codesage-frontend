@@ -1,9 +1,11 @@
 import DashboardGrid from "../components/dashboard/DashboardGrid";
 import KpiRow from "../components/dashboard/KpiRow";
 import { useDashboard } from "../hooks/useDashboard";
+import { useRepositories } from "../hooks/useRepositories";
 
 function Dashboard() {
   const dashboard = useDashboard();
+  const repositories = useRepositories();
   if (dashboard.loading) {
     return (
       <div className="min-h-screen bg-[#000000] text-white flex items-center justify-center">
@@ -44,6 +46,7 @@ function Dashboard() {
           </div>
 
           <DashboardGrid
+            repositoryId={repositories.data[0]?.id}
             aiCallsSaved={dashboard.data?.aiCallsSaved ?? 0}
             cacheHitRate={dashboard.data?.cacheHitRate ?? 0}
           />

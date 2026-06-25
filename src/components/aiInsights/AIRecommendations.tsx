@@ -14,6 +14,7 @@ type Props = {
 
 function AIRecommendations({ reviews }: Props) {
   const recommendations = [];
+  const noData = reviews.length === 0;
 
   const totalHighIssues = reviews.reduce(
     (sum, review) => sum + review.highCount,
@@ -36,7 +37,7 @@ function AIRecommendations({ reviews }: Props) {
       ? 0
       : reviews.reduce((sum, review) => sum + review.responseTimeMs, 0) /
         reviews.length;
-  if (totalHighIssues > 0) {
+  if (!noData && totalHighIssues > 0) {
     recommendations.push({
       title: "Address critical issues",
       description: "High severity findings were detected across repositories.",
@@ -44,7 +45,7 @@ function AIRecommendations({ reviews }: Props) {
       color: "text-red-400",
     });
   }
-  if (averageScore < 80) {
+  if (!noData && averageScore < 80) {
     recommendations.push({
       title: "Improve code quality",
       description: "Average review scores indicate maintainability concerns.",
@@ -52,7 +53,7 @@ function AIRecommendations({ reviews }: Props) {
       color: "text-blue-400",
     });
   }
-  if (cacheHitRate < 50) {
+  if (!noData && cacheHitRate < 50) {
     recommendations.push({
       title: "Increase cache efficiency",
       description: "Low cache hit ratio suggests repeated AI evaluations.",
@@ -60,7 +61,7 @@ function AIRecommendations({ reviews }: Props) {
       color: "text-yellow-400",
     });
   }
-  if (avgResponseTime > 30000) {
+  if (!noData && avgResponseTime > 30000) {
     recommendations.push({
       title: "Optimize AI response time",
       description:
@@ -96,11 +97,20 @@ function AIRecommendations({ reviews }: Props) {
       </div>
 
       {/* Recommendations */}
-      <div className="space-y-5">
-        {recommendations.map((item, index) => (
-          <div
-            key={index}
-            className="
+      {noData ? (
+        <div className="text-center py-16">
+          <div className="text-[#696773] text-lg">No reviews available yet</div>
+
+          <p className="text-[#4F5560] mt-3">
+            AI recommendations will appear after your first code review.
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-5">
+          {recommendations.map((item, index) => (
+            <div
+              key={index}
+              className="
               bg-[#111216]
               border border-[#1C1E22]
               rounded-2xl
@@ -108,22 +118,24 @@ function AIRecommendations({ reviews }: Props) {
               hover:border-[#2A2D33]
               transition-all duration-300
             "
-          >
-            <div className="flex justify-between items-start gap-6">
-              <div className="flex gap-4">
-                <div className={`${item.color} text-xl mt-1`}>{item.icon}</div>
+            >
+              <div className="flex justify-between items-start gap-6">
+                <div className="flex gap-4">
+                  <div className={`${item.color} text-xl mt-1`}>
+                    {item.icon}
+                  </div>
 
-                <div>
-                  <h3 className="text-white font-semibold text-lg">
-                    {item.title}
-                  </h3>
+                  <div>
+                    <h3 className="text-white font-semibold text-lg">
+                      {item.title}
+                    </h3>
 
-                  <p className="text-[#696773] mt-2">{item.description}</p>
+                    <p className="text-[#696773] mt-2">{item.description}</p>
+                  </div>
                 </div>
-              </div>
 
-              <button
-                className="
+                <button
+                  className="
                   h-10
                   w-10
                   rounded-xl
@@ -133,13 +145,14 @@ function AIRecommendations({ reviews }: Props) {
                   hover:text-white
                   transition-all
                 "
-              >
-                <FiArrowRight />
-              </button>
+                >
+                  <FiArrowRight />
+                </button>
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,6 +1,16 @@
-import { FiTrash2 } from "react-icons/fi";
+import { FiLogOut } from "react-icons/fi";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 function DangerZone() {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate("/login");
+  }
+
   return (
     <div className="bg-[#141419] border border-red-500/20 rounded-3xl p-8">
       {/* Header */}
@@ -11,12 +21,12 @@ function DangerZone() {
           </h2>
 
           <p className="mt-2 text-[#696773]">
-            Irreversible account actions
+            Session and account actions
           </p>
         </div>
 
         <div className="h-12 w-12 rounded-2xl bg-red-500/10 flex items-center justify-center text-red-400">
-          <FiTrash2 size={20} />
+          <FiLogOut size={20} />
         </div>
       </div>
 
@@ -31,15 +41,16 @@ function DangerZone() {
       >
         <div>
           <h3 className="text-white font-semibold">
-            Delete Account
+            Logout
           </h3>
 
           <p className="text-[#696773] mt-1">
-            Permanently remove your account and all associated repositories.
+            Sign out and return to the login page.
           </p>
         </div>
 
         <button
+          onClick={handleLogout}
           className="
             px-6 py-4
             rounded-2xl
@@ -49,7 +60,7 @@ function DangerZone() {
             transition-all
           "
         >
-          Delete
+          Logout
         </button>
       </div>
     </div>

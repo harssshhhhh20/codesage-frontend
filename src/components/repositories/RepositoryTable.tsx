@@ -36,7 +36,7 @@ function RepositoryTable({ searchTerm, activeFilter, refreshKey }: Props) {
   }
 
   return (
-    <div className="bg-[#141419] border border-[#1C1E22] rounded-3xl overflow-hidden">
+    <div className="bg-[#141419] border border-[#1C1E22] rounded-3xl overflow-visible min-h-screen">
       <table className="w-full">
         <thead className="border-b border-[#1C1E22] text-[#696773]">
           <tr className="text-left">
@@ -128,7 +128,11 @@ function RepositoryTable({ searchTerm, activeFilter, refreshKey }: Props) {
               <td className="px-8 py-6 text-[#B1B6A6]"> - </td>
 
               <td className="px-8 py-6">
-                <RepositoryActions />
+                <RepositoryActions
+                  repositoryId={repo.id}
+                  repoName={repo.name}
+                  owner={repo.owner}
+                />
               </td>
             </tr>
           ))}

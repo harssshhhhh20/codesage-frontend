@@ -5,18 +5,33 @@ import {
   FiTrendingUp,
 } from "react-icons/fi";
 import { useRepositories } from "../../hooks/useRepositories";
+import { useReviews } from "../../hooks/useReviews";
 
 function RepositoryStats() {
   const { data, loading, error } = useRepositories();
-  if (loading) {
+  const {
+    data: reviews,
+    loading: reviewsLoading,
+    error: reviewsError,
+  } = useReviews();
+  if (loading || reviewsLoading) {
     return (
       <div className="text-[#B1B6A6] mb-8">Loading repository stats...</div>
     );
   }
 
-  if (error) {
-    return <div className="text-red-400 mb-8">{error}</div>;
+  if (error || reviewsError) {
+    return <div className="text-red-400 mb-8">{error || reviewsError}</div>;
   }
+  const totalReviews = reviews.length;
+
+  const averageScore =
+    reviews.length === 0
+      ? "0"
+      : (
+          reviews.reduce((sum, review) => sum + review.qualityScore, 0) /
+          reviews.length
+        ).toFixed(1);
   const stats = [
     {
       title: "Repositories",
@@ -30,12 +45,12 @@ function RepositoryStats() {
     },
     {
       title: "Reviews",
-      value: "-",
+      value: totalReviews.toString(),
       icon: <FiFileText size={22} />,
     },
     {
       title: "Avg Score",
-      value: "-",
+      value: averageScore,
       icon: <FiTrendingUp size={22} />,
     },
   ];

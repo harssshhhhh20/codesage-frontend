@@ -11,9 +11,13 @@ import {
 } from "react-icons/fi";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
+  const navigate = useNavigate();
+  const { logout } = useAuth();
 
   return (
     <div
@@ -113,7 +117,7 @@ function Sidebar() {
             h-14 rounded-2xl flex items-center transition-all duration-300
             ${collapsed ? "justify-center mx-3" : "gap-4 px-5"}
             ${
-            isActive
+              isActive
                 ? "bg-[#363946] text-white font-medium"
                 : "text-[#B1B6A6] hover:bg-[#141419] hover:text-white"
             }
@@ -129,7 +133,7 @@ function Sidebar() {
             h-14 rounded-2xl flex items-center transition-all duration-300
             ${collapsed ? "justify-center mx-3" : "gap-4 px-5"}
             ${
-            isActive
+              isActive
                 ? "bg-[#363946] text-white font-medium"
                 : "text-[#B1B6A6] hover:bg-[#141419] hover:text-white"
             }
@@ -151,7 +155,7 @@ function Sidebar() {
             h-14 rounded-2xl flex items-center transition-all duration-300
             ${collapsed ? "justify-center mx-3" : "gap-4 px-5"}
             ${
-            isActive
+              isActive
                 ? "bg-[#363946] text-white font-medium"
                 : "text-[#B1B6A6] hover:bg-[#141419] hover:text-white"
             }
@@ -167,7 +171,7 @@ function Sidebar() {
             h-14 rounded-2xl flex items-center transition-all duration-300
             ${collapsed ? "justify-center mx-3" : "gap-4 px-5"}
             ${
-            isActive
+              isActive
                 ? "bg-[#363946] text-white font-medium"
                 : "text-[#B1B6A6] hover:bg-[#141419] hover:text-white"
             }
@@ -189,7 +193,7 @@ function Sidebar() {
             h-14 rounded-2xl flex items-center transition-all duration-300
             ${collapsed ? "justify-center mx-3" : "gap-4 px-5"}
             ${
-            isActive
+              isActive
                 ? "bg-[#363946] text-white font-medium"
                 : "text-[#B1B6A6] hover:bg-[#141419] hover:text-white"
             }
@@ -239,10 +243,25 @@ function Sidebar() {
               H
             </div>
 
-            <div>
+            <div className="flex-1">
               <p className="text-white">Harsh</p>
               <p className="text-[#696773] text-sm">Free Plan</p>
             </div>
+
+            <button
+              onClick={() => {
+                logout();
+                navigate("/login");
+              }}
+              className="
+                text-red-400
+                text-sm
+                hover:text-red-300
+                transition-all
+              "
+            >
+              Logout
+            </button>
           </div>
         )}
       </div>

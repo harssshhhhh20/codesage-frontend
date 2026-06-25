@@ -11,10 +11,15 @@ import type { Review } from "../../types/Review";
 
 type Props = {
   reviews: Review[];
+  repositoryId?: number;
 };
 
-function ReviewTrendChart({ reviews }: Props) {
-  const data = reviews.map((review, index) => ({
+function ReviewTrendChart({ reviews, repositoryId }: Props) {
+  const filteredReviews = repositoryId
+    ? reviews.filter((review) => review.repositoryId === repositoryId)
+    : reviews;
+
+  const data = filteredReviews.map((review) => ({
     review: `#${review.id}`,
     score: review.qualityScore,
   }));

@@ -9,7 +9,8 @@ function Reviews() {
   const { data, loading, error } = useReviews();
 
   const [searchTerm, setSearchTerm] = useState("");
-  const [activeFilter, setActiveFilter] = useState("All");
+  const [activeFilter, setActiveFilter] = useState("COMPLETED");
+  const [currentPage, setCurrentPage] = useState(1);
   if (loading) {
     return <div className="p-8 text-[#B1B6A6]">Loading reviews...</div>;
   }
@@ -18,7 +19,7 @@ function Reviews() {
     return <div className="p-8 text-red-400">{error}</div>;
   }
   return (
-    <div className="p-8 bg-black">
+    <div className="p-8 bg-black min-h-screen">
       <div className="mb-8">
         <h1 className="text-4xl font-bold text-white">Reviews</h1>
 
@@ -40,6 +41,8 @@ function Reviews() {
         reviews={data}
         searchTerm={searchTerm}
         activeFilter={activeFilter}
+        currentPage={currentPage}
+        setCurrentPage={setCurrentPage}
       />
     </div>
   );
